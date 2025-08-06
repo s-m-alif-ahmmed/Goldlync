@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Filament\Resources\CoinPackageResource\Pages;
+
+use App\Filament\Resources\CoinPackageResource;
+use Filament\Actions;
+use Filament\Resources\Pages\EditRecord;
+
+class EditCoinPackage extends EditRecord
+{
+    protected static string $resource = CoinPackageResource::class;
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index'); // Redirect to CMS index page
+    }
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Actions\ViewAction::make(),
+            Actions\DeleteAction::make(),
+        ];
+    }
+}
